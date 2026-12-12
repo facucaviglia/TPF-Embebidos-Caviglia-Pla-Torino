@@ -1,0 +1,16 @@
+# Salidas de compilacion
+firmware/Debug/
+firmware/Release/
+firmware/build/
+*.o
+*.d
+*.axf
+*.map
+*.bin
+*.hex
+
+# Archivos locales de KiCad
+hardware/TPF_G2/*.kicad_prl
+hardware/TPF_G2/fp-info-cache
+hardware/TPF_G2/.history/
+hardware/TPF_G2/*-backups/

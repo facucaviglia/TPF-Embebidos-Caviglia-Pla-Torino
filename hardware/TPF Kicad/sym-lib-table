@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "TPF_G2")(type "KiCad")(uri "${KIPRJMOD}/lib/TPF_G2.kicad_sym")(options "")(descr "Libreria del proyecto"))
+)

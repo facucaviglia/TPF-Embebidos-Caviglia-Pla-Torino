@@ -1,0 +1,32 @@
+(version 1)
+
+# Las netclasses (ancho y separacion de pista) estan en TPF_G2.kicad_pro y las escribe
+# gen/make_pcb.py. Aca van las reglas propias de la placa casera.
+
+# Anillo minimo de 0.25 mm en todos los pads (con el agujero sin metalizar, el anillo es lo unico
+# que sostiene la soldadura). Los pads ovalados de los integrados (1.3 mm a lo largo de la fila,
+# agujero de 0.8 mm) llegan a 0.25 en ese eje; hacia afuera tienen 0.75 mm.
+(rule "anillo_casero"
+	(constraint annular_width (min 0.25mm)))
+
+# Filas de pines con mecha de 1.0 (modulo, SWD y Molex): pad de 1.4 mm a lo largo de la fila para que
+# pase una pista de 0.6 mm entre dos pines con 0.27 mm de cada lado. En ese eje el anillo es de 0.2 mm;
+# hacia afuera es de 0.5 a 0.65 mm, que es donde agarra la soldadura.
+(rule "filas_mecha_1"
+	(condition "A.memberOfFootprint('J2') || A.memberOfFootprint('J3')")
+	(constraint annular_width (min 0.2mm)))
+
+# Modulo K64F (U2) y SWD (J7): pad de 1.3 x 2.0 mm con mecha de 1.0, como los de los integrados, para que entre una
+# pista de 0.7 entre dos de sus pines (0.27 mm de cada lado). A lo largo de la fila el anillo queda de
+# 0.15 mm; en los costados largos del ovalo es de 0.5 mm y ahi agarra la soldadura.
+(rule "modulo"
+	(condition "A.memberOfFootprint('U2') || A.memberOfFootprint('J7')")
+	(constraint annular_width (min 0.15mm)))
+
+# Orejas de montaje del encoder (ENC1, pads MP sin red): pad de 3.2 x 2.0 mm con ranura de 2.8 x 1.5 mm.
+# A lo largo de la ranura el anillo es de 0.2 mm. KiCad 8 no medía el anillo de las ranuras y no lo
+# marcaba, KiCad 10 sí. Es solo sujeción mecánica y la ranura se hace a mano con lima, así que se
+# acepta 0.2 mm para esos dos pads (la placa no cambió).
+(rule "orejas_encoder"
+	(condition "A.memberOfFootprint('ENC1') && A.Pad_Number == 'MP'")
+	(constraint annular_width (min 0.2mm)))
